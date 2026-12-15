@@ -54,6 +54,7 @@ Rótulo de botão:
 | `--color-on-primary` sobre `--color-primary` | 7.26 | 4.5 |
 | `--color-on-primary` sobre `--color-primary-hover` | 10.05 | 4.5 |
 | `--color-text` sobre `--color-secondary` | 11.10 | 4.5 |
+| borda de hover `--color-primary` contra o botão `--color-secondary` (controle, não texto) | 4.47 | 3 |
 
 Combinações **proibidas** (abaixo do mínimo):
 

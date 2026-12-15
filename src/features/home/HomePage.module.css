@@ -1,32 +1,147 @@
 .page {
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  padding: var(--space-2xl) var(--space-xl);
   background:
     linear-gradient(to right, var(--color-surface) 30%, transparent 75%),
     url('../../assets/brand/nexora-background.png') right top / cover no-repeat,
     var(--color-surface);
 }
 
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-xl) var(--space-xl) 0;
+}
+
 .logo {
   display: block;
   width: var(--size-logo-hero);
   height: var(--size-logo-hero);
-  margin-bottom: var(--space-lg);
+  margin: var(--space-md);
   /* The JPG carries its own near-black square; lighten dissolves it into the dark page. */
   mix-blend-mode: lighten;
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.greeting {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.button {
+  padding: var(--space-sm) var(--space-lg);
+  border: 2px solid transparent;
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+.button:disabled {
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.primaryButton {
+  composes: button;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.primaryButton:hover:enabled {
+  background: var(--color-primary-hover);
+  box-shadow: var(--glow-primary);
+}
+
+.secondaryButton {
+  composes: button;
+  background: var(--color-secondary);
+  color: var(--color-text);
+}
+
+.secondaryButton:hover:enabled {
+  border-color: var(--color-primary);
+}
+
+.content {
+  flex: 1;
+  padding: var(--space-xl);
+}
+
+.error {
+  margin: 0 0 var(--space-lg);
+  color: var(--color-danger);
+  font-size: var(--font-size-caption);
+}
+
+.controls .error {
+  margin: 0;
+}
+
 .title {
-  margin: 0 0 var(--space-sm);
+  max-width: 20ch;
+  margin: 0 0 var(--space-md);
   color: var(--color-text);
   font-size: var(--font-size-display);
   font-weight: var(--font-weight-bold);
   line-height: var(--line-height-tight);
 }
 
-.tagline {
-  margin: 0;
+.subtitle {
+  max-width: 40ch;
+  margin: 0 0 var(--space-2xl);
   color: var(--color-text-muted);
   font-size: var(--font-size-subtitle);
+}
+
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-lg);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillar {
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-raised);
+}
+
+.pillarTitle {
+  margin: 0 0 var(--space-sm);
+  color: var(--color-text);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-bold);
+}
+
+.pillarText {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.footer {
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--color-surface-muted);
+}
+
+.footerText {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
 }
