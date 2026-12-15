@@ -1,5 +1,6 @@
 import { WebStorageStateStore } from 'oidc-client-ts'
 import type { AuthProviderNoUserManagerProps } from 'react-oidc-context'
+import { requireVariable } from '../shared/env/requireVariable'
 
 type OidcEnvironment = Pick<ImportMetaEnv, 'VITE_OIDC_AUTHORITY' | 'VITE_OIDC_CLIENT_ID' | 'VITE_OIDC_REDIRECT_URI'>
 
@@ -20,12 +21,4 @@ export function createAuthConfig(environment: OidcEnvironment): AuthProviderNoUs
 
 export function removeAuthorizationResponseFromUrl(): void {
   window.history.replaceState(window.history.state, document.title, window.location.pathname)
-}
-
-function requireVariable(environment: OidcEnvironment, name: keyof OidcEnvironment): string {
-  const value = environment[name]?.trim()
-  if (!value) {
-    throw new Error(`Missing ${name}: copy .env.example to .env.local`)
-  }
-  return value
 }

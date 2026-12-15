@@ -1,6 +1,5 @@
 import { useAuth } from 'react-oidc-context'
-import logoUrl from '../../assets/brand/nexora-logo.jpg'
-import { AccessControls } from './AccessControls'
+import { AppShell } from '../../app/AppShell'
 import styles from './HomePage.module.css'
 
 const PILLARS = [
@@ -12,33 +11,19 @@ const PILLARS = [
 
 export function HomePage() {
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <img className={styles.logo} src={logoUrl} alt="Logotipo do NexoraBanking" />
-        <AccessControls />
-      </header>
-
-      <main className={styles.content}>
-        <AccessErrorAlert />
-        <h1 className={styles.title}>Simples por fora. Rigoroso por dentro.</h1>
-        <p className={styles.subtitle}>Um banco digital de estudo, construído com as práticas de um banco de verdade.</p>
-        <ul className={styles.pillars}>
-          {PILLARS.map((pillar) => (
-            <li key={pillar.title} className={styles.pillar}>
-              <h2 className={styles.pillarTitle}>{pillar.title}</h2>
-              <p className={styles.pillarText}>{pillar.text}</p>
-            </li>
-          ))}
-        </ul>
-      </main>
-
-      <footer className={styles.footer}>
-        <p className={styles.footerText}>
-          NexoraBanking é um projeto de estudo e portfólio. Não é uma instituição financeira e não oferece produtos
-          financeiros reais.
-        </p>
-      </footer>
-    </div>
+    <AppShell>
+      <AccessErrorAlert />
+      <h1 className={styles.title}>Simples por fora. Rigoroso por dentro.</h1>
+      <p className={styles.subtitle}>Um banco digital de estudo, construído com as práticas de um banco de verdade.</p>
+      <ul className={styles.pillars}>
+        {PILLARS.map((pillar) => (
+          <li key={pillar.title} className={styles.pillar}>
+            <h2 className={styles.pillarTitle}>{pillar.title}</h2>
+            <p className={styles.pillarText}>{pillar.text}</p>
+          </li>
+        ))}
+      </ul>
+    </AppShell>
   )
 }
 
