@@ -110,6 +110,12 @@ describe('register', () => {
     expect(await api.register(ACCESS_TOKEN, REGISTRATION)).toEqual({ kind: 'unexpected-response', status: 400 })
   })
 
+  it('treats a 400 with an empty error list as unexpected, so the failure is not silent', async () => {
+    mswServer.use(http.post(`${TEST_CUSTOMERS_API_URL}/customers`, () => problem(400, 'Bad Request', { errors: [] })))
+
+    expect(await api.register(ACCESS_TOKEN, REGISTRATION)).toEqual({ kind: 'unexpected-response', status: 400 })
+  })
+
   it('returns the conflict code of a 409', async () => {
     await api.register(ACCESS_TOKEN, REGISTRATION)
 

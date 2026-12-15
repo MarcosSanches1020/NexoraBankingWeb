@@ -76,7 +76,7 @@ async function readRegistration(response: Response): Promise<RegistrationResult>
       return { kind: 'registered', customer: (await response.json()) as Customer }
     case HTTP_BAD_REQUEST: {
       const problem = await readProblem(response)
-      return problem?.errors ? { kind: 'invalid', errors: problem.errors } : unexpected(response)
+      return problem?.errors?.length ? { kind: 'invalid', errors: problem.errors } : unexpected(response)
     }
     case HTTP_CONFLICT: {
       const code = (await readProblem(response))?.code
