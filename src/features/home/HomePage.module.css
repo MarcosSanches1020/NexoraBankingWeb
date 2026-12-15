@@ -1,15 +1,32 @@
 .page {
-  padding: var(--space-xl) var(--space-lg);
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: var(--space-2xl) var(--space-xl);
+  background:
+    linear-gradient(to right, var(--color-surface) 30%, transparent 75%),
+    url('../../assets/brand/nexora-background.png') right top / cover no-repeat,
+    var(--color-surface);
+}
+
+.logo {
+  display: block;
+  width: var(--size-logo-hero);
+  height: var(--size-logo-hero);
+  margin-bottom: var(--space-lg);
+  /* The JPG carries its own near-black square; lighten dissolves it into the dark page. */
+  mix-blend-mode: lighten;
 }
 
 .title {
   margin: 0 0 var(--space-sm);
-  color: var(--color-primary);
-  font-size: var(--font-size-title);
+  color: var(--color-text);
+  font-size: var(--font-size-display);
   font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-tight);
 }
 
 .tagline {
   margin: 0;
   color: var(--color-text-muted);
+  font-size: var(--font-size-subtitle);
 }

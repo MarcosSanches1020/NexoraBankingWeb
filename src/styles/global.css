@@ -7,3 +7,12 @@ body {
   font-weight: var(--font-weight-regular);
   line-height: var(--line-height-base);
 }
+
+a {
+  color: var(--color-primary);
+}
+
+:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-width);
+}
