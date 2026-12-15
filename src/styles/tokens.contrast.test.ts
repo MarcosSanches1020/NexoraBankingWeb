@@ -48,6 +48,10 @@ describe('design tokens contrast (WCAG 2.x AA)', () => {
     expect(contrastBetween(label, button)).toBeGreaterThanOrEqual(AA_NORMAL_TEXT)
   })
 
+  it('hover border --color-primary against the --color-secondary button reaches 3:1', () => {
+    expect(contrastBetween('--color-primary', '--color-secondary')).toBeGreaterThanOrEqual(AA_NON_TEXT)
+  })
+
   it.each(['--color-text', '--color-text-muted'])('running text %s never uses the neon accent', (textToken) => {
     expect(color(textToken)).not.toBe(color('--color-primary'))
   })
