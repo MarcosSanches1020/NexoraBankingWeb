@@ -8,4 +8,13 @@ describe('HomePage', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'NexoraBanking' })).toBeInTheDocument()
   })
+
+  it('shows the brand logo', () => {
+    render(<HomePage />)
+
+    expect(screen.getByRole('img', { name: 'Logotipo do NexoraBanking' })).toHaveAttribute(
+      'src',
+      expect.stringContaining('nexora-logo'),
+    )
+  })
 })
