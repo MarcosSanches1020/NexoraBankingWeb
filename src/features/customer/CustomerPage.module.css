@@ -1,6 +1,8 @@
 .panel {
   box-sizing: border-box;
+  width: 100%;
   max-width: 48rem;
+  margin-inline: auto;
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
   background: var(--color-surface-raised);
