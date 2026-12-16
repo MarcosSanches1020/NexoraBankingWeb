@@ -110,6 +110,73 @@
   color: var(--color-text-muted);
 }
 
+.summaryCard {
+  position: relative;
+}
+
+.detailsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+}
+
+/* Stretches the click target over the whole card while the button stays the only control. */
+.detailsToggle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.detailsToggle:hover {
+  color: var(--color-primary-hover);
+}
+
+.toggleIcon {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.detailsToggle[aria-expanded='true'] .toggleIcon {
+  transform: rotate(-135deg);
+}
+
+.details {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-lg) 0 0;
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--color-border);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.detailLabel {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-caption);
+}
+
+.detailValue {
+  margin: 0;
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
 .input::placeholder {
   color: var(--color-text-muted);
 }

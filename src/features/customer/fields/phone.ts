@@ -16,3 +16,10 @@ export function isValidMobilePhone(digits: string): boolean {
 export function toE164(digits: string): string {
   return `${BRAZIL_COUNTRY_CODE}${digits}`
 }
+
+export function formatE164MobilePhone(e164: string): string {
+  if (!e164.startsWith(BRAZIL_COUNTRY_CODE)) {
+    return e164
+  }
+  return formatMobilePhone(e164.slice(BRAZIL_COUNTRY_CODE.length))
+}
