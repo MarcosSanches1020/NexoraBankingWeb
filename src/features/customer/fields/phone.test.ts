@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatMobilePhone, isValidMobilePhone, toE164 } from './phone'
+import { formatE164MobilePhone, formatMobilePhone, isValidMobilePhone, toE164 } from './phone'
 
 describe('formatMobilePhone', () => {
   it.each([
@@ -31,5 +31,15 @@ describe('isValidMobilePhone', () => {
 describe('toE164', () => {
   it('prefixes the Brazilian country code', () => {
     expect(toE164('11987654321')).toBe('+5511987654321')
+  })
+})
+
+describe('formatE164MobilePhone', () => {
+  it('shows a Brazilian E.164 number the way it was typed', () => {
+    expect(formatE164MobilePhone('+5511987654321')).toBe('(11) 98765-4321')
+  })
+
+  it('keeps a number from another country as it came', () => {
+    expect(formatE164MobilePhone('+14155550123')).toBe('+14155550123')
   })
 })

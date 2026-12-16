@@ -318,3 +318,103 @@ describe('CustomerPage registration', () => {
     expect(screen.getByLabelText('Nome completo')).toHaveValue('Ana Souza')
   })
 })
+
+describe('CustomerPage registered data', () => {
+  const NO_BREAK_SPACE = ' '
+  const DETAILS_NAME = 'Dados cadastrados'
+
+  async function showSummaryOf(registration: CustomerRegistration) {
+    mswServer.use(http.get(MY_CUSTOMER_URL, () => HttpResponse.json(toCustomer(registration))))
+    renderPage()
+    return screen.findByRole('button', { name: DETAILS_NAME })
+  }
+
+  async function openDetailsOf(registration: CustomerRegistration) {
+    await user.click(await showSummaryOf(registration))
+  }
+
+  function registeredValue(label: string) {
+    return screen.getByText(label, { selector: 'dt' }).nextElementSibling?.textContent
+  }
+
+  it('starts with the registered data collapsed', async () => {
+    const toggle = await showSummaryOf(ANA)
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('region', { name: DETAILS_NAME })).not.toBeInTheDocument()
+  })
+
+  it('opens the registered data on click and closes it on a second click', async () => {
+    const toggle = await showSummaryOf(ANA)
+
+    await user.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('region', { name: DETAILS_NAME })).toBeVisible()
+
+    await user.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('region', { name: DETAILS_NAME })).not.toBeInTheDocument()
+  })
+
+  it('opens from the keyboard', async () => {
+    const toggle = await showSummaryOf(ANA)
+
+    await user.tab()
+    await user.keyboard('{Enter}')
+
+    expect(toggle).toHaveFocus()
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+  })
+
+  it('points the toggle at the region it opens', async () => {
+    const toggle = await showSummaryOf(ANA)
+
+    await user.click(toggle)
+
+    expect(toggle).toHaveAttribute('aria-controls', screen.getByRole('region', { name: DETAILS_NAME }).id)
+  })
+
+  it('shows the declared monthly income in reais, from the cents', async () => {
+    await openDetailsOf({ ...ANA, monthlyIncome: { amountCents: 123429, currency: 'BRL' } })
+
+    expect(registeredValue('Renda mensal declarada')).toBe(`R$${NO_BREAK_SPACE}1.234,29`)
+  })
+
+  it.each([
+    ['Nome completo', 'Ana Souza'],
+    ['Email', 'cliente@exemplo.com'],
+    ['CPF', '***.***.247-25'],
+    ['Data de nascimento', '20/05/1990'],
+    ['Celular', '(11) 98765-4321'],
+    ['CEP', '01310-100'],
+    ['Rua', 'Av. Paulista'],
+    ['Número', '1000'],
+    ['Complemento', 'apto 12'],
+    ['Bairro', 'Bela Vista'],
+    ['Cidade', 'São Paulo'],
+    ['UF', 'SP'],
+  ])('shows %s as %s', async (label, shown) => {
+    await openDetailsOf(ANA)
+
+    expect(registeredValue(label)).toBe(shown)
+  })
+
+  it('never shows the full CPF', async () => {
+    await openDetailsOf(ANA)
+
+    expect(document.body.textContent).not.toMatch(/529\.?982\.?247-?25/)
+  })
+
+  it.each([
+    ['empty', ''],
+    ['blank', '   '],
+    ['absent', undefined],
+  ])('leaves out the complement when it is %s', async (_, complement) => {
+    await openDetailsOf({ ...ANA, address: { ...ANA.address, complement } })
+
+    expect(screen.queryByText('Complemento', { selector: 'dt' })).not.toBeInTheDocument()
+    expect(registeredValue('Bairro')).toBe('Bela Vista')
+  })
+})
