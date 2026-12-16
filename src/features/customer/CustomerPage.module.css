@@ -8,6 +8,10 @@
   background: var(--color-surface-raised);
 }
 
+.homePanel {
+  margin-inline: 0;
+}
+
 .title {
   margin: 0 0 var(--space-sm);
   color: var(--color-text);

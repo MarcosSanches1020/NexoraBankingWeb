@@ -9,7 +9,7 @@ export function CustomerSummary({ customer }: { customer: Customer }) {
   const detailsId = useId()
 
   return (
-    <section className={styles.panel} aria-labelledby="customer-summary-title">
+    <section className={`${styles.panel} ${styles.homePanel}`} aria-labelledby="customer-summary-title">
       <div className={styles.summaryCard}>
         <h1 id="customer-summary-title" className={styles.title}>
           Olá, {customer.fullName}
