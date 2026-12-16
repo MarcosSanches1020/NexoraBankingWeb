@@ -1,5 +1,6 @@
 import { useAuth } from 'react-oidc-context'
-import styles from './HomePage.module.css'
+import buttons from '../shared/ui/buttons.module.css'
+import styles from './AccessControls.module.css'
 
 const REGISTRATION_PROMPT = 'create'
 
@@ -13,12 +14,12 @@ export function AccessControls() {
   const isBusy = auth.isLoading || auth.activeNavigator !== undefined
   return (
     <div className={styles.controls}>
-      <button type="button" className={styles.secondaryButton} disabled={isBusy} onClick={() => void auth.signinRedirect()}>
+      <button type="button" className={buttons.secondaryButton} disabled={isBusy} onClick={() => void auth.signinRedirect()}>
         Entrar
       </button>
       <button
         type="button"
-        className={styles.primaryButton}
+        className={buttons.primaryButton}
         disabled={isBusy}
         onClick={() => void auth.signinRedirect({ prompt: REGISTRATION_PROMPT })}
       >
@@ -43,7 +44,7 @@ function SignedInControls({ email, onSignOut }: SignedInControlsProps) {
           O login não trouxe o email da conta.
         </p>
       )}
-      <button type="button" className={styles.secondaryButton} onClick={onSignOut}>
+      <button type="button" className={buttons.secondaryButton} onClick={onSignOut}>
         Sair
       </button>
     </div>
